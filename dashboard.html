@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+
+<body>
+
+<div class="container">
+    <h1 class="text-center text-light fw-bolder">Welcome !</h1>
+     <h2 style="text-transform: lowercase;" class="text-light">check your todo here</h2>
+     <!-- <button onclick="getRandomTodo()" style="width: 100px;" class="btn btn-primary">get</button> -->
+        <button style="width: 150px;" onclick="getRandomTodo()" id="qoute" class="btn btn-primary rounded">Get Todo's</button>
+    <div id="todoDisplay" class="my-5 text-light d-flex justify-content-center align-items-center">
+
+
+
+</div>
+
+</body>
+<script>
+  function getRandomTodo() {
+    const randomId = Math.floor(Math.random() * 200) + 1; // ID between 1 and 200
+    const api = new XMLHttpRequest();
+    const url = `https://jsonplaceholder.typicode.com/todos/${randomId}`;
+
+    api.open("GET", url);
+    api.onload = function () {
+      if (api.status === 200) {
+        const todo = JSON.parse(api.responseText);
+        document.getElementById("todoDisplay").innerText =
+          ` Title: ${todo.title}, Completed: ${todo.completed}`;
+      } else {
+        document.getElementById("todoDisplay").innerText = "Error loading data.";
+      }
+    };
+
+    api.onerror = function () {
+      document.getElementById("todoDisplay").innerText = "Network error.";
+    };
+
+    api.send();
+  }
+</script>
+
+</html>
+
